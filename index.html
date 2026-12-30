@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="web 1440x900">
+  <title>备赛复盘 · 技能大赛</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <svg id="inline-icons" xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="ic-tabler-search-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
+<symbol id="ic-tabler-player-play-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13 -8l-13 -8"/></symbol>
+<symbol id="ic-tabler-player-pause-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12"/></symbol>
+<symbol id="ic-tabler-check-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="ic-tabler-clock-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="ic-tabler-chevron-left-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></symbol>
+<symbol id="ic-tabler-chevron-right-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></symbol>
+<symbol id="ic-tabler-x-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol>
+<symbol id="ic-tabler-headphones-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3"/><path d="M15 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3"/><path d="M4 15v-3a8 8 0 0 1 16 0v3"/></symbol>
+<symbol id="ic-tabler-file-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></symbol></svg>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#view-chain" data-goto="chain" aria-label="备赛手记 · 返回思维链">
+        <span class="brand-seal" aria-hidden="true">记</span>
+        <span class="brand-copy"><b>备赛手记</b><small>技能大赛 · 讨论复盘</small></span>
+      </a>
+      <nav class="tabs" aria-label="页面视图">
+        <button class="tab is-active" type="button" data-target="chain">思维链</button>
+        <button class="tab" type="button" data-target="dialogue">精编对话</button>
+        <button class="tab" type="button" data-target="actions">行动清单</button>
+        <button class="tab" type="button" data-target="check">核对与说明</button>
+      </nav>
+      <div class="top-meta"><span class="status-dot" aria-hidden="true"></span> 2026.12.30 · 复盘稿</div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 思维链 -->
+    <section class="view" id="view-chain" data-view="chain">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-kicker"></p>
+          <h1 id="hero-title"></h1>
+          <p class="lede" id="hero-lede"></p>
+          <div class="hero-meta" id="hero-stats"></div>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" id="start-chain">从第一个关口开始 <svg class="icon" aria-hidden="true"><use href="#ic-tabler-chevron-right-outline"></use></svg></button>
+            <button class="btn btn-secondary" type="button" data-goto="dialogue">回听精编对话</button>
+          </div>
+        </div>
+        <aside class="thread-card" aria-label="思维链目录">
+          <div class="thread-head"><span>一条线，六个关口</span><small>点击跳转</small></div>
+          <ol class="thread-list" id="thread-list"></ol>
+          <div class="thread-foot"><span>99 分钟 → 6 个判断</span><span>01 — 06</span></div>
+        </aside>
+      </section>
+
+      <section class="recordings" aria-labelledby="rec-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">三段录音</p>
+            <h2 id="rec-title">它们不是三段独立的话，是一场讨论的三截</h2>
+          </div>
+          <p class="section-note">136 定方向 → 137 拆对手 → 138 定痛点、串全链。<br>点任意一段，进入对应精编对话。</p>
+        </div>
+        <div class="record-grid" id="record-grid"></div>
+      </section>
+
+      <section class="chain" id="chain-list" aria-label="思维链详情"></section>
+
+      <section class="takeaways" aria-labelledby="take-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">带走三句话</p>
+            <h2 id="take-title">真痛点 · 真技能 · 真交付</h2>
+          </div>
+        </div>
+        <div class="takeaway-grid">
+          <article class="takeaway"><span>01 / 真痛点</span><h3>换个品也能用，不叫痛点。</h3><p>痛点要专属这个产品，换一个品就站不住；否则就是“放之四海而皆准”的假问题。</p></article>
+          <article class="takeaway"><span>02 / 真技能</span><h3>说清为什么用，才叫技能点。</h3><p>因为要解决这个痛点，所以必须用这些技能；不是大家都有，所以我必须展示。</p></article>
+          <article class="takeaway"><span>03 / 真交付</span><h3>我做完，交给谁？</h3><p>谁给我素材，我交给谁；每个人的技术链条，前和后都要想清楚。</p></article>
+        </div>
+      </section>
+    </section>
+
+    <!-- 精编对话 -->
+    <section class="view" id="view-dialogue" data-view="dialogue" hidden>
+      <div class="view-head">
+        <p class="eyebrow">逐字稿 · 已去除口头禅与无关内容</p>
+        <h1>精编对话</h1>
+        <p class="lede small">按录音查看老师与两位同学的关键对话。点时间戳，从原录音的这一刻开始播。需要完整机器转写，见页尾「核对与说明」。</p>
+      </div>
+      <div class="dialogue-tools">
+        <div class="segmented" id="rec-filter" role="group" aria-label="按录音筛选"></div>
+        <div class="speaker-filter" id="speaker-filter" role="group" aria-label="按说话人筛选"></div>
+        <label class="search-box">
+          <svg class="icon" aria-hidden="true"><use href="#ic-tabler-search-outline"></use></svg>
+          <input id="dialogue-search" type="search" placeholder="搜索：痛点、香篆、拍摄箱、数据……" autocomplete="off">
+        </label>
+      </div>
+      <div class="dialogue-meta"><span id="dialogue-count"></span><span>时间为原录音时间</span></div>
+      <div class="dialogue-list" id="dialogue-list"></div>
+    </section>
+
+    <!-- 行动清单 -->
+    <section class="view" id="view-actions" data-view="actions" hidden>
+      <div class="view-head">
+        <p class="eyebrow">从录音里拆出来的待办</p>
+        <h1>行动清单</h1>
+        <p class="lede small">勾选会自动保存在本机浏览器。建议先完成 A 组，再做 B / C 组；D 组是数据、直播、客服与跨境，E 组是现场和截止时间。</p>
+      </div>
+      <div class="progress-card">
+        <div><span class="eyebrow">已完成</span><b id="progress-count">0 / 20</b><small id="progress-label">还没有勾选</small></div>
+        <div class="progress-bar" role="progressbar" aria-label="行动清单完成度" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="progress-bar"></span></div>
+        <button class="btn btn-secondary compact" id="reset-actions" type="button">重置</button>
+      </div>
+      <div class="action-groups" id="action-groups"></div>
+    </section>
+
+    <!-- 核对与说明 -->
+    <section class="view" id="view-check" data-view="check" hidden>
+      <div class="view-head">
+        <p class="eyebrow">怎么整理出来的 · 哪些听写不确定</p>
+        <h1>核对与说明</h1>
+        <p class="lede small">先保留可核对的信息：说话人怎么分、哪些词不确定、哪些内容被剔除。需要回听时，用时间戳定位。</p>
+      </div>
+      <div class="check-grid">
+        <article class="panel">
+          <h2>说话人</h2>
+          <div id="speaker-list" class="speaker-list"></div>
+          <p class="fine">音色聚类（pyannote 分割 + CAM++ 声纹）与跨文件相似度比对，得到 3 位说话人。个别短句可能错分；姓名录音里没有出现，用 A / B 代称。</p>
+        </article>
+        <article class="panel">
+          <h2>术语表</h2>
+          <dl id="glossary-list"></dl>
+        </article>
+        <article class="panel">
+          <h2>待核对（同音字 / 听写不确定）</h2>
+          <ul id="uncertainty-list" class="uncertainty-list"></ul>
+        </article>
+        <article class="panel">
+          <h2>处理说明</h2>
+          <ul class="method-list">
+            <li>原始转写：faster-whisper large-v3（GPU，词级时间戳，VAD 分段）。</li>
+            <li>说话人：音色聚类（3 人），并用跨文件声纹相似度固定「老师 / 同学 A / 同学 B」。</li>
+            <li>去杂话：删除语气词、重复、寒暄、无关电话、现场杂务；保留判断、案例、数字、行动项。</li>
+            <li>136 的 14:54–18:30 是老师接电话谈人才培养方案，与大赛无关，已剔除。</li>
+            <li>引用的时间均为原录音时间；原录音可在每段对话和引用处播放。</li>
+          </ul>
+          <div class="doc-links">
+            <a href="docs/00_思维链.md">思维链 Markdown</a>
+            <a href="docs/136_笔记.md">136 笔记</a>
+            <a href="docs/137_笔记.md">137 笔记</a>
+            <a href="docs/138_笔记.md">138 笔记</a>
+            <a href="docs/行动清单.md">行动清单</a>
+            <a href="docs/逐字稿_精编.md">精编逐字稿</a>
+            <a href="docs/说话人匹配.md">说话人匹配依据</a>
+            <a href="raw/136_机器转写.md">136 机器原稿</a>
+            <a href="raw/137_机器转写.md">137 机器原稿</a>
+            <a href="raw/138_机器转写.md">138 机器原稿</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p id="footer-text"></p></footer>
+
+  <div class="player" id="player" hidden>
+    <audio id="audio" preload="metadata"></audio>
+    <button class="icon-btn" id="player-toggle" type="button" aria-label="播放 / 暂停">
+      <svg class="icon" aria-hidden="true"><use id="player-icon" href="#ic-tabler-player-play-outline"></use></svg>
+    </button>
+    <div class="player-info"><b id="player-title">—</b><span id="player-time">00:00</span></div>
+    <input type="range" id="player-seek" min="0" max="100" value="0" step="1" aria-label="播放进度">
+    <button class="icon-btn ghost" id="player-close" type="button" aria-label="关闭播放器">
+      <svg class="icon" aria-hidden="true"><use href="#ic-tabler-x-outline"></use></svg>
+    </button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

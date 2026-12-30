@@ -1,0 +1,80 @@
+/* 设计系统「经贸课程表」的设计变量（从 D:\新项目\课程表小程序独立\课程表精简版\app 提取，2026-12-09）。复制到设计目录，每屏 <link rel="stylesheet" href="tokens.css"> */
+:root {
+  /* 颜色：按角色定义 */
+  --color-bg: #fff8f2;          /* 页面背景 */
+  --color-surface: #f5f6fa;     /* 卡片、弹层 */
+  --color-surface-2: #f5efea;   /* 次一级表面、分组背景 */
+  --color-text: #232a35;        /* 正文 */
+  --color-muted: #8b95a1;       /* 次要文字 */
+  --color-line: #f0ddd0;        /* 边框、分割线 */
+  --color-primary: #2d7ff9;     /* 主色：关键按钮、选中态 */
+  --color-primary-ink: #ffffff; /* 主色上的文字 */
+  --color-accent: #e8734a;      /* 点睛色，少用 */
+  --color-success: oklch(62% 0.14 150);
+  --color-warning: oklch(75% 0.15 75);
+  --color-danger: oklch(58% 0.2 25);
+  --color-primary-soft: color-mix(in oklch, var(--color-primary) 11%, transparent);
+  --color-line-subtle: rgb(0 0 0 / 0.07);
+
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 字号阶梯 */
+  --text-xs: 10px;
+  --text-sm: 11px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 19px;
+  --text-2xl: 26px;
+  --text-3xl: 33px;
+  --text-4xl: 46px;
+
+  /* 间距（4 / 8 的倍数） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 圆角 */
+  --radius-sm: 10px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-full: 999px;
+
+  /* 阴影 */
+  --shadow-sm: none;
+  --shadow-md: rgba(0, 0, 0, 0.08) 0px 8px 32px 0px;
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 56px -12px rgb(0 0 0 / 0.22);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.5);
+
+  /* 动效三档：按下 / 切换 / 弹层 */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-sheet: 320ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+/* 深色版（网站没有深色模式，下面是按主色色相配的起点）：<html data-theme="dark"> */
+[data-theme="dark"] {
+  --color-bg: oklch(18% 0.01 259);
+  --color-surface: oklch(22% 0.012 259);
+  --color-surface-2: oklch(26% 0.012 259);
+  --color-text: oklch(95% 0.005 85);
+  --color-muted: oklch(72% 0.01 85);
+  --color-line: oklch(32% 0.012 259);
+  --color-line-subtle: rgb(255 255 255 / 0.08);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-sheet: 0ms; }
+}
