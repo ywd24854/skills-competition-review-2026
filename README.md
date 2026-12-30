@@ -1,6 +1,11 @@
-﻿# 技能大赛备赛复盘
+# 技能大赛备赛复盘
 
 把 136 / 137 / 138 三段录音（约 99 分钟）整理成一条清晰的备赛思维链，并做成可直接打开、可回听原录音的静态前端。
+
+## 在线预览
+
+- GitHub Pages：<https://ywd24854.github.io/skills-competition-review-2026/>
+- GitHub 仓库：<https://github.com/ywd24854/skills-competition-review-2026>
 
 ## 页面功能
 
@@ -42,6 +47,8 @@ python -m http.server 8080 --bind 0.0.0.0
 - [机器转写 136](raw/136_机器转写.md) · [137](raw/137_机器转写.md) · [138](raw/138_机器转写.md)
 
 ## 部署到 MonkeyCode
+
+注意：MonkeyCode 控制台里的「添加 MCP 服务器」是连接外部 MCP 工具的入口，不是静态网页托管入口。要把本页放到 MonkeyCode 的云环境里，用下面的任务 / 开发环境方式。
 
 两种方式：
 
